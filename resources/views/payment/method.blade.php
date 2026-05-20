@@ -43,6 +43,21 @@
                 </div>
                 <span class="text-blue-500 text-xs font-semibold">Activate Now</span>
             </label>
+
+            <label class="flex items-center justify-between px-4 py-4 border-b cursor-pointer">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg flex items-center justify-center"
+                         style="background:#FFCC00;">
+                        <span class="text-red-800 font-black text-xs">ID</span>
+                    </div>
+                    <div>
+                        <p class="font-bold text-gray-800 text-sm">Indomaret</p>
+                        <p class="text-gray-400 text-xs">Bayar tiket di kasir Indomaret</p>
+                    </div>
+                </div>
+                <input type="radio" name="payment_method" value="Indomaret"
+                       class="accent-blue-600 w-5 h-5">
+            </label>
         </div>
 
         <div class="bg-white rounded-2xl shadow mb-4 overflow-hidden">

@@ -25,7 +25,7 @@ class PaymentController extends Controller
     public function process(Request $request, Ticket $ticket)
     {
         $request->validate([
-            'payment_method' => 'required|in:TJPay,AstraPay,BCA',
+            'payment_method' => 'required|in:TJPay,AstraPay,BCA,Indomaret',
         ]);
 
         $payment = Payment::create([

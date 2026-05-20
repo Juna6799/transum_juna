@@ -6,13 +6,13 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
-use App\Models\TicketPurchases;
+use App\Models\Payment;
 
 class ProfileController extends Controller
 {
     public function index(){
         $user = auth()->user();
-        $purchases = TicketPurchases::with('ticket')
+        $purchases = Payment::with('ticket')
             ->where('user_id', $user->id)
             ->latest()
             ->get();

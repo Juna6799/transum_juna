@@ -152,7 +152,7 @@
     <div class="mx-4 mb-4 bg-white rounded-2xl p-4">
         <h3 class="font-black text-purple-800 mb-3"> Riwayat Tiket</h3>
         @forelse($purchases as $purchase)
-        <div class="flex items-center justify-between border-b py-2">
+        <div class="flex items-center justify-between border-b py-3">
             <div class="flex items-center gap-3">
                 @if($purchase->ticket->image)
                     <img src="{{ asset('storage/' . $purchase->ticket->image) }}"
@@ -166,14 +166,17 @@
                 <div>
                     <p class="font-bold text-sm text-gray-800">{{ $purchase->ticket->name }}</p>
                     <p class="text-xs text-gray-400">
-                        {{ \Carbon\Carbon::parse($purchase->purchased_at)->format('d M Y') }}
+                        {{ \Carbon\Carbon::parse($purchase->paid_at)->format('d M Y') }}
                     </p>
                 </div>
             </div>
-            <span class="text-xs px-2 py-1 rounded-full font-bold
-                {{ $purchase->status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500' }}">
-                {{ $purchase->status === 'active' ? 'Aktif' : 'Selesai' }}
-            </span>
+            <div class="text-right">
+                <p class="text-gray-400 text-xs uppercase tracking-[0.2em] mb-1">Status</p>
+                <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-bold
+                    {{ $purchase->status === 'paid' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500' }}">
+                    {{ $purchase->status === 'paid' ? 'Sudah Bayar' : 'Belum Bayar' }}
+                </span>
+            </div>
         </div>
         @empty
         <p class="text-gray-400 text-sm text-center py-4">Belum ada riwayat tiket</p>
