@@ -38,3 +38,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/payment/{ticket}/process', [PaymentController::class, 'process'])->name('payment.process');
     Route::get('/payment/success/{payment}', [PaymentController::class, 'success'])->name('payment.success');
 });
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [App\Http\Controllers\AdminController::class, 'dashboard'])->name('dashboard');
+    Route::resource('/tickets', App\Http\Controllers\Admin\TicketController::class)->except(['show']);
+    Route::get('/orders', [App\Http\Controllers\Admin\OrderController::class, 'index'])->name('orders.index');
+    Route::get('/orders/{payment}/edit', [App\Http\Controllers\Admin\OrderController::class, 'edit'])->name('orders.edit');
+    Route::put('/orders/{payment}', [App\Http\Controllers\Admin\OrderController::class, 'update'])->name('orders.update');
+    Route::get('/sales', [App\Http\Controllers\Admin\OrderController::class, 'sales'])->name('sales.index');
+});

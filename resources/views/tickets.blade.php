@@ -28,8 +28,21 @@
 
     <div class="w-full bg-[#1E1E1E] py-8">
         <div class="mx-auto max-w-screen-xl px-10">
-            <div class="bg-red-600 rounded-full px-10 py-4 inline-block shadow-xl">
-                <h2 class="text-white font-black text-2xl italic">Buy Ticket</h2>
+            <div class="flex items-center justify-between">
+                <div class="bg-red-600 rounded-full px-10 py-4 inline-block shadow-xl">
+                    <h2 class="text-white font-black text-2xl italic">
+                        @if($user->is_admin)
+                            Manage Produk
+                        @else
+                            Buy Ticket
+                        @endif
+                    </h2>
+                </div>
+                @if($user->is_admin)
+                    <a href="{{ route('admin.tickets.create') }}" class="bg-purple-700 hover:bg-purple-600 rounded-full px-6 py-3 text-white font-black shadow-lg transition">
+                        + Tambah Produk
+                    </a>
+                @endif
             </div>
         </div>
     </div>
@@ -49,16 +62,32 @@
                         Rp{{ number_format($ticket->price, 0, ',', '.') }}
                     </p>
                 </div>
-                <div class="w-full lg:w-auto">
-                    <a href="{{ route('payment.show', $ticket->id) }}"
-                       class="inline-block rounded-full bg-red-600 px-6 py-3 text-center text-white font-black shadow-lg hover:bg-red-700 transition">
-                        Beli Tiket
-                    </a>
+                <div class="flex flex-col gap-3">
+                    @if($user->is_admin)
+                        <div class="flex gap-2">
+                            <a href="{{ route('admin.tickets.edit', $ticket) }}" class="inline-block rounded-full bg-slate-600 px-4 py-2 text-center text-white font-semibold text-sm shadow-lg hover:bg-slate-700 transition">
+                                Edit
+                            </a>
+                            <form action="{{ route('admin.tickets.destroy', $ticket) }}" method="POST" onsubmit="return confirm('Hapus produk ini?');" class="inline-block">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="rounded-full bg-rose-600 px-4 py-2 text-center text-white font-semibold text-sm shadow-lg hover:bg-rose-700 transition">
+                                    Hapus
+                                </button>
+                            </form>
+                        </div>
+                    @else
+                        <a href="{{ route('payment.show', $ticket->id) }}"
+                           class="inline-block rounded-full bg-red-600 px-6 py-3 text-center text-white font-black shadow-lg hover:bg-red-700 transition">
+                            Beli Tiket
+                        </a>
+                    @endif
                 </div>
             </div>
             @endforeach
         </div>
     </div>
+
 
     <div class="bottom-nav py-6 bg-[#1E1E1E]">
         <div class="mx-auto flex w-full max-w-screen-xl items-center justify-center gap-20 px-10">

@@ -51,6 +51,15 @@
 
             <h2 class="text-white font-black text-xl">{{ auth()->user()->name }}</h2>
             <p class="text-gray-400 text-sm">{{ auth()->user()->email }}</p>
+
+            @if(auth()->user()->is_admin)
+                <div class="mt-4">
+                    <a href="{{ route('admin.dashboard') }}"
+                       class="inline-flex items-center justify-center rounded-full bg-purple-700 px-4 py-2 text-sm font-bold text-white shadow-lg">
+                        Buka Admin Dashboard
+                    </a>
+                </div>
+            @endif
         </form>
     </div>
 

@@ -12,6 +12,7 @@ class Payment extends Model
         'ticket_number',
         'payment_method',
         'status',
+        'amount',
         'qr_code',
         'paid_at',
     ];

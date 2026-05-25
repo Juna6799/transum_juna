@@ -57,6 +57,7 @@
                 @enderror
             </div>
 
+
             <button type="submit"
                     class="btn-purple w-full py-5 text-2xl text-center rounded-full shadow-lg">
                 Register
